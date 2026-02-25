@@ -1,6 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import userroutes from './routes/userroutes.js';
 
 dotenv.config();
 
@@ -12,7 +13,10 @@ mongoose.connect(process.env.Database).then(() => {
 
 
 const app = express();
+app.use(express.json());
 
-app.listen(5000, () => {
-    console.log('Server is running on port 5000');
+app.listen(4000, () => {
+    console.log('Server is running on port 4000');
 });
+
+app.use("/api/auth", userroutes);

@@ -7,6 +7,10 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
+        //conditional rendering of routes based on user authentication status
+        <>
+        
+        </>
       </Routes>
     </BrowserRouter>
   )
